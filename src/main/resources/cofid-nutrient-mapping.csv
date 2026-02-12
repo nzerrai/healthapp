@@ -1,0 +1,34 @@
+COFID_Code,COFID_Name,INFOODS_Code,Unit_From,Unit_To,Conversion_Factor
+ENEK,Energy (kJ),ENERC_KJOUL,kJ,kJ,1.0
+ENEC,Energy (kcal),ENERC_KCAL,kcal,kcal,1.0
+PROT,Protein,PROT,g,g,1.0
+FAT,Total Lipid (Fat),FAT,g,g,1.0
+CARBS,Carbohydrate (available),CHOCDF,g,g,1.0
+FIBRE,Fibre,FIBTG,g,g,1.0
+SUGAR,Sugars,SUGAR,g,g,1.0
+CA,Calcium,CA,mg,mg,1.0
+FE,Iron,FE,mg,mg,1.0
+MG,Magnesium,MG,mg,mg,1.0
+P,Phosphorus,P,mg,mg,1.0
+K,Potassium,K,mg,mg,1.0
+NA,Sodium,NA,mg,mg,1.0
+ZN,Zinc,ZN,mg,mg,1.0
+VITA,Vitamin A,VITA_RAE,µg,µg,1.0
+VITC,Vitamin C,VITC,mg,mg,1.0
+VITD,Vitamin D,VITD,µg,µg,1.0
+VITE,Vitamin E,VITE,mg,mg,1.0
+VITK,Vitamin K,VITK1,µg,µg,1.0
+VITB12,Vitamin B12,VITB12,µg,µg,1.0
+FOLATE,Folate,FOLAC,µg,µg,1.0
+NIA,Niacin,NIA,mg,mg,1.0
+RIBF,Riboflavin,RIBF,mg,mg,1.0
+THIA,Thiamine,THIA,mg,mg,1.0
+VITB6,Vitamin B6,VITB6,mg,mg,1.0
+CU,Copper,CU,mg,mg,1.0
+MN,Manganese,MN,mg,mg,1.0
+SE,Selenium,SE,µg,µg,1.0
+CHOLE,Cholesterol,CHOLE,mg,mg,1.0
+FASAT,Saturated Fatty Acids,FASAT,g,g,1.0
+FAMS,Monounsaturated Fatty Acids,FAMS,g,g,1.0
+FAPUF,Polyunsaturated Fatty Acids,FAPUFAT,g,g,1.0
+ALC,Alcohol,ALC,g,g,1.0

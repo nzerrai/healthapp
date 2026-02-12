@@ -1,0 +1,64 @@
+# Build files
+target/
+build/
+*.jar
+*.war
+*.zip
+
+# IDE
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+
+# Git
+.git/
+.gitignore
+.github/
+
+# Documentation
+*.md
+docs/
+README.md
+
+# CI/CD
+.gitlab-ci.yml
+.github/workflows/
+.travis.yml
+
+# Development files
+.env*
+.env.local
+.env.*.local
+.DS_Store
+Thumbs.db
+
+# Docker files (not needed in image)
+Dockerfile
+docker-compose*.yml
+docker/
+scripts/
+
+# Test files
+src/test/
+cypress/
+*.test.js
+
+# Node modules (if frontend)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Logs
+*.log
+logs/
+
+# Backup files
+*.bak
+*.backup
+backups/
+*.sql

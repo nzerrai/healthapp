@@ -1,0 +1,36 @@
+CNF_Code,CNF_Name,INFOODS_Code,Unit_From,Unit_To,Conversion_Factor
+110,Energy (kJ),ENERC_KJOUL,kJ,kJ,1.0
+111,Energy (kcal),ENERC_KCAL,kcal,kcal,1.0
+200,Protein,PROT,g,g,1.0
+210,Total Lipid (Fat),FAT,g,g,1.0
+220,Carbohydrate,CHOCDF,g,g,1.0
+250,Dietary Fiber,FIBTG,g,g,1.0
+260,Sugars,SUGAR,g,g,1.0
+301,Calcium,CA,mg,mg,1.0
+303,Iron,FE,mg,mg,1.0
+304,Magnesium,MG,mg,mg,1.0
+305,Phosphorus,P,mg,mg,1.0
+306,Potassium,K,mg,mg,1.0
+307,Sodium,NA,mg,mg,1.0
+309,Zinc,ZN,mg,mg,1.0
+320,Vitamin A (Retinol Activity Equivalents),VITA_RAE,µg,µg,1.0
+321,Vitamin A (International Units),VITA_IU,IU,IU,1.0
+322,Vitamin C (Ascorbic Acid),VITC,mg,mg,1.0
+323,Vitamin D,VITD,µg,µg,1.0
+324,Vitamin E (Tocopherol),VITE,mg,mg,1.0
+325,Vitamin K,VITK1,µg,µg,1.0
+400,Vitamin B12,VITB12,µg,µg,1.0
+401,Folate,FOLAC,µg,µg,1.0
+402,Niacin,NIA,mg,mg,1.0
+403,Riboflavin (Vitamin B2),RIBF,mg,mg,1.0
+404,Thiamine (Vitamin B1),THIA,mg,mg,1.0
+405,Vitamin B6,VITB6,mg,mg,1.0
+410,Copper,CU,mg,mg,1.0
+420,Manganese,MN,mg,mg,1.0
+421,Selenium,SE,µg,µg,1.0
+430,Iodine,I,µg,µg,1.0
+450,Cholesterol,CHOLE,mg,mg,1.0
+500,Saturated Fatty Acids,FASAT,g,g,1.0
+501,Monounsaturated Fatty Acids,FAMS,g,g,1.0
+502,Polyunsaturated Fatty Acids,FAPUFAT,g,g,1.0
+510,Alcohol,ALC,g,g,1.0

@@ -1,0 +1,53 @@
+{
+  "name": "healthapp",
+  "version": "2.0.0",
+  "description": "Health Application - Food Extraction Dashboard",
+  "private": true,
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-scripts": "5.0.1",
+    "typescript": "^4.9.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^5.16.5",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/user-event": "^13.5.0",
+    "@types/jest": "^27.5.2",
+    "@types/node": "^16.18.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "cypress": "^13.3.0",
+    "jest": "^27.5.1"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "dev": "REACT_APP_API_URL=http://localhost:8080 react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test --coverage",
+    "test:coverage": "react-scripts test --coverage --watchAll=false",
+    "cypress:open": "cypress open",
+    "cypress:run": "cypress run",
+    "cypress:run:dashboard": "cypress run --spec 'src/components/ExtractionDashboard/*.cy.ts'",
+    "eject": "react-scripts eject",
+    "lint": "echo 'Add eslint when ready'",
+    "lighthouse": "echo 'Run lighthouse audit manually or use lighthouse-ci'"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

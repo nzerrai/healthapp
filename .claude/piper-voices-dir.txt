@@ -1,0 +1,1 @@
+/home/seplos/.claude/piper-voices

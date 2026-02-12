@@ -1,0 +1,72 @@
+# USDA FoodData Central Nutrient ID to INFOODS Code Mapping
+# Story 1.4: USDA FoodData Central Source Adapter
+# Format: usda_id,usda_name,infoods_code,unit,conversion_factor,notes
+# conversion_factor: multiplier to convert USDA unit to INFOODS standard unit
+
+# Macronutrients
+203,Protein,PROT,g,1.0,
+204,Total lipid (fat),FAT,g,1.0,
+205,Carbohydrate by difference,CHOAVL,g,1.0,
+269,Sugars total including NLEA,SUGAR,g,1.0,
+291,Fiber total dietary,FIBTG,g,1.0,
+208,Energy,ENERC,kcal,1.0,
+268,Energy (kJ),ENERKJ,kJ,1.0,
+255,Water,WATER,g,1.0,
+221,Alcohol ethyl,ALC,g,1.0,
+209,Starch,STARCH,g,1.0,
+
+# Lipids
+606,Fatty acids total saturated,FASAT,g,1.0,
+645,Fatty acids total monounsaturated,FAMS,g,1.0,
+646,Fatty acids total polyunsaturated,FAPU,g,1.0,
+601,Cholesterol,CHOLE,mg,1.0,
+
+# Vitamins - Fat-soluble
+318,Vitamin A IU,VITA,IU,0.3,Convert IU to µg: 1 IU = 0.3 µg retinol
+320,Vitamin A RAE,VITA,µg,1.0,Retinol Activity Equivalent
+321,Carotene beta,CARTB,µg,1.0,
+323,Vitamin E (alpha-tocopherol),VITE,mg,1.0,
+328,Vitamin D (D2 + D3),VITD,µg,1.0,
+430,Vitamin K (phylloquinone),VITK,µg,1.0,
+
+# Vitamins - Water-soluble
+401,Vitamin C total ascorbic acid,VITC,mg,1.0,
+404,Thiamin,THIA,mg,1.0,Vitamin B1
+405,Riboflavin,RIBF,mg,1.0,Vitamin B2
+406,Niacin,NIA,mg,1.0,Vitamin B3
+410,Pantothenic acid,PANTAC,mg,1.0,Vitamin B5
+415,Vitamin B-6,VITB6,mg,1.0,
+417,Folate total,FOL,µg,1.0,Vitamin B9
+418,Vitamin B-12,VITB12,µg,1.0,
+
+# Minerals
+301,Calcium Ca,CA,mg,1.0,
+304,Magnesium Mg,MG,mg,1.0,
+305,Phosphorus P,P,mg,1.0,
+306,Potassium K,K,mg,1.0,
+307,Sodium Na,NA,mg,1.0,
+303,Iron Fe,FE,mg,1.0,
+309,Zinc Zn,ZN,mg,1.0,
+312,Copper Cu,CU,mg,1.0,
+317,Selenium Se,SE,µg,1.0,
+421,Choline total,CHOLN,mg,1.0,
+
+# Amino Acids (selected common ones)
+501,Tryptophan,TRP,g,1.0,
+502,Threonine,THR,g,1.0,
+503,Isoleucine,ILE,g,1.0,
+504,Leucine,LEU,g,1.0,
+505,Lysine,LYS,g,1.0,
+506,Methionine,MET,g,1.0,
+507,Cystine,CYS,g,1.0,
+508,Phenylalanine,PHE,g,1.0,
+509,Tyrosine,TYR,g,1.0,
+510,Valine,VAL,g,1.0,
+511,Arginine,ARG,g,1.0,
+512,Histidine,HIS,g,1.0,
+513,Alanine,ALA,g,1.0,
+514,Aspartic acid,ASP,g,1.0,
+515,Glutamic acid,GLU,g,1.0,
+516,Glycine,GLY,g,1.0,
+517,Proline,PRO_AA,g,1.0,Proline amino acid
+518,Serine,SER,g,1.0,

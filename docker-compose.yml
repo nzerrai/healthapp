@@ -1,0 +1,156 @@
+version: '3.9'
+
+services:
+  # PostgreSQL Database with both dev and production schemas
+  postgres:
+    image: postgres:16-alpine
+    container_name: healthapp-postgres
+    environment:
+      POSTGRES_DB: healthapp
+      POSTGRES_USER: healthapp_user
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-healthapp_password}
+      POSTGRES_INITDB_ARGS: "-c max_connections=100"
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      # Persistent data volume
+      - postgres_data:/var/lib/postgresql/data
+
+      # Initialization scripts
+      - ./docker/postgres/init-schemas.sql:/docker-entrypoint-initdb.d/01-init-schemas.sql
+      - ./docker/postgres/health-check.sh:/docker-entrypoint-initdb.d/health-check.sh
+
+    networks:
+      - healthapp-network
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U healthapp_user -d healthapp"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # Development Application
+  healthapp-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: healthapp-dev
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      DB_URL: jdbc:postgresql://postgres:5432/healthapp
+      DB_USERNAME: healthapp_user
+      DB_PASSWORD: ${DB_PASSWORD:-healthapp_password}
+      ACTUATOR_USERNAME: admin
+      ACTUATOR_PASSWORD: ${ACTUATOR_PASSWORD:-admin123}
+
+      # API Keys (optional - set in .env)
+      USDA_API_KEY: ${USDA_API_KEY:-}
+      PFAF_API_URL: ${PFAF_API_URL:-https://www.ibiblio.org/pfaf}
+      DUKES_API_URL: ${DUKES_API_URL:-https://phytochem.nal.usda.gov}
+
+      # Data paths
+      CNF_CSV_PATH: ${CNF_CSV_PATH:-file:/tmp/healthapp-data/cnf-foods.csv}
+      COFID_CSV_PATH: ${COFID_CSV_PATH:-file:/tmp/healthapp-data/cofid-foods.csv}
+
+    ports:
+      - "${DEV_PORT:-8080}:8080"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    volumes:
+      # For local development - mount source code
+      - ./src:/app/src
+      - ./target:/app/target
+      - healthapp-logs-dev:/app/logs
+
+    networks:
+      - healthapp-network
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Production Application
+  healthapp-prd:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: healthapp-prd
+    environment:
+      SPRING_PROFILES_ACTIVE: prd
+      DB_URL: jdbc:postgresql://postgres:5432/healthapp?currentSchema=healbaseprd
+      DB_USERNAME: healthapp_user
+      DB_PASSWORD: ${DB_PASSWORD:-healthapp_password}
+      ACTUATOR_USERNAME: admin
+      ACTUATOR_PASSWORD: ${ACTUATOR_PASSWORD:-admin123}
+
+      # API Keys (optional - set in .env)
+      USDA_API_KEY: ${USDA_API_KEY:-}
+      PFAF_API_URL: ${PFAF_API_URL:-https://www.ibiblio.org/pfaf}
+      DUKES_API_URL: ${DUKES_API_URL:-https://phytochem.nal.usda.gov}
+
+      # Data paths
+      CNF_CSV_PATH: ${CNF_CSV_PATH:-file:/tmp/healthapp-data/cnf-foods.csv}
+      COFID_CSV_PATH: ${COFID_CSV_PATH:-file:/tmp/healthapp-data/cofid-foods.csv}
+
+    ports:
+      - "${PRD_PORT:-8081}:8080"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    volumes:
+      - healthapp-logs-prd:/app/logs
+      # For production, you might want to mount CSV data
+      - ${DATA_VOLUME:-./data}:/tmp/healthapp-data:ro
+
+    networks:
+      - healthapp-network
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+    restart: unless-stopped
+
+  # PgAdmin for database management (optional but useful)
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: healthapp-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@healthapp.local
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin123}
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: 'False'
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+    depends_on:
+      - postgres
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - healthapp-network
+
+volumes:
+  postgres_data:
+    driver: local
+  healthapp-logs-dev:
+    driver: local
+  healthapp-logs-prd:
+    driver: local
+  pgadmin_data:
+    driver: local
+
+networks:
+  healthapp-network:
+    driver: bridge
